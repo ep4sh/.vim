@@ -6,12 +6,25 @@
       "apiKey": "none",
       "models": [
         {
-          "id": "unsloth/Qwen3.8-27B-GGUF:UD-Q8_K_XL",
-          "contextWindow": 262144
-        },
-        {
-          "id": "Tesslate/OmniCoder-9B-GGUF",
-          "contextWindow": 65535
+          "id": "Qwen3.8-27B",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 262144,
+          "maxTokens": 131072,
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "supportsReasoningEffort": false,
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              },
+              "preserve_thinking": true
+            }
+          }
         }
       ]
     }

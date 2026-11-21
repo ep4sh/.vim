@@ -1,5 +1,5 @@
 {
-  "defaultModel": "unsloth/Qwen3.8-27B-GGUF:UD-Q8_K_XL",
+  "defaultModel": "Qwen3.8-27B",
   "defaultProvider": "llama_cpp",
   "hideThinkingBlock": true,
   "lastChangelogVersion": "1.6.0",
@@ -20,20 +20,10 @@
         "apiType": "openai-completions",
         "models": [
           {
-            "id": "unsloth/Qwen3.8-27B-GGUF:UD-Q8_K_XL",
-            "name": "Qwen3.8-27B-GGUF:UD-Q8_K_XL",
+            "id": "Qwen3.8-27B",
+            "name": "Qwen3.8-27B",
             "contextWindow": 262144,
-            "maxTokens": 65535,
-            "reasoning": true,
-            "input": [
-              "text"
-            ]
-          },
-          {
-            "id": "Tesslate/OmniCoder-9B-GGUF",
-            "name": "Tesslate/OmniCoder-9B-GGUF",
-            "contextWindow": 65535,
-            "maxTokens": 16384,
+            "maxTokens": 262144,
             "reasoning": true,
             "input": [
               "text"
