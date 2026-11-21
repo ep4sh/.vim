@@ -1,5 +1,5 @@
 {
-  "defaultModel": "Qwen3.8-27B",
+  "defaultModel": "Qwen3.8 Flash Next",
   "defaultProvider": "gufo",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
@@ -19,21 +19,20 @@
   "localllm": {
     "servers": [
       {
-        "id": "llama_cpp",
-        "name": "llama.cpp Serve",
+        "id": "gufo",
+        "name": "Gufo Serve",
         "baseUrl": "http://localhost:9931/v1",
         "apiKey": "none",
         "apiType": "openai-completions",
         "models": [
           {
-            "id": "Qwen3.8-27B",
-            "name": "Qwen3.8-27B",
+            "id": "Qwen3.8 Flash Next",
+            "name": "Qwen3.8 Flash Next",
             "contextWindow": 262144,
             "maxTokens": 131072,
             "reasoning": true,
             "input": [
-              "text",
-              "image"
+              "text"
             ]
           }
         ]
