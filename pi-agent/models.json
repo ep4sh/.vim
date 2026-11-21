@@ -8,7 +8,7 @@
         {
           "id": "Qwen3.8-27B",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "contextWindow": 262144,
           "maxTokens": 131072,
           "compat": {
