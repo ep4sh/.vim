@@ -1,6 +1,6 @@
 {
   "providers": {
-    "llama-cpp-developer": {
+    "gufo": {
       "baseUrl": "http://localhost:9931/v1",
       "api": "openai-completions",
       "apiKey": "none",

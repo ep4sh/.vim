@@ -1,8 +1,14 @@
 {
   "defaultModel": "Qwen3.8-27B",
-  "defaultProvider": "llama_cpp",
+  "defaultProvider": "gufo",
   "hideThinkingBlock": true,
+  "defaultThinkingLevel": "low",
   "lastChangelogVersion": "1.6.0",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 196608,
+    "keepRecentTokens": 20000
+  },
   "packages": [
     "npm:pi-grilling-skill",
     "npm:pi-native-search",
@@ -23,10 +29,11 @@
             "id": "Qwen3.8-27B",
             "name": "Qwen3.8-27B",
             "contextWindow": 262144,
-            "maxTokens": 262144,
+            "maxTokens": 131072,
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ]
           }
         ]
