@@ -11,6 +11,19 @@
           "input": ["text"],
           "contextWindow": 262144,
           "maxTokens": 131072,
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          },
+          "samplingParamsByThinkingLevel": {
+            "off": {
+              "temperature": 0.7,
+              "top_p": 0.80,
+              "presence_penalty": 1.5
+            }
+          },
           "compat": {
             "thinkingFormat": "chat-template",
             "supportsReasoningEffort": false,
@@ -32,6 +45,19 @@
           "input": ["text", "image"],
           "contextWindow": 262144,
           "maxTokens": 131072,
+          "samplingParams": {
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0
+          },
+          "samplingParamsByThinkingLevel": {
+            "off": {
+              "temperature": 0.6,
+              "top_p": 0.80,
+              "presence_penalty": 1.2
+            }
+          },
           "compat": {
             "thinkingFormat": "chat-template",
             "supportsReasoningEffort": false,

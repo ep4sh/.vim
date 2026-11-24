@@ -1,11 +1,22 @@
 gufo() {
+  podman run --rm -it --network host \
+    --userns=keep-id:uid=1000,gid=1000 --group-add keep-groups \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --ulimit memlock=-1 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest gufo "$@"
+}
+
+gufo_qwen38_27b() {
   podman run --rm \
     --userns=keep-id:uid=1000,gid=1000 \
     --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
     --group-add keep-groups --ulimit memlock=-1 \
     -v /ai/models:/models:ro \
     --network=host \
-    -v gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
     gufo serve --host 0.0.0.0 --port 9931 llm \
       --model /models/unloth-qwen3.8-27b/snapshots/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q8_K_XL.gguf \
@@ -13,6 +24,21 @@ gufo() {
       --dflash-model /models/27b-dense-DFlash/Qwen3.8-27B-DFlash2-Q8_0.gguf
 }
 
+gufo_mini_max() {
+  podman run --rm \
+    --userns=keep-id:uid=1000,gid=1000 \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --group-add keep-groups --ulimit memlock=-1 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    --network=host \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
+    gufo serve --host 0.0.0.0 --port 9931 video \
+      --model /models/minimax-h3 \
+      --root /models/tmp --ttl 3600
+}
 
 
 gufo_flash_next() {
@@ -21,8 +47,9 @@ gufo_flash_next() {
     --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
     --group-add keep-groups --ulimit memlock=-1 \
     -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
     --network=host \
-    -v gufo-extensions:/home/gufo/.local/share/gufo/extensions \
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
     gufo serve --host 0.0.0.0 --port 9931 llm --model /models/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf \
          --speculative mtp --mtp-model /models/flash-next/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf

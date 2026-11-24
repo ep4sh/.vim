@@ -6,8 +6,8 @@
   "lastChangelogVersion": "1.6.0",
   "compaction": {
     "enabled": true,
-    "reserveTokens": 196608,
-    "keepRecentTokens": 20000
+    "reserveTokens": 65536,
+    "keepRecentTokens": 32768
   },
   "packages": [
     "npm:pi-grilling-skill",
