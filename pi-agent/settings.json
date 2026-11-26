@@ -3,7 +3,7 @@
   "defaultProvider": "gufo",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.6.1",
   "compaction": {
     "enabled": true,
     "reserveTokens": 65536,
@@ -13,7 +13,8 @@
     "npm:pi-grilling-skill",
     "npm:pi-native-search",
     "npm:pi-custom-system-prompt",
-    "npm:@tintinweb/pi-tasks"
+    "npm:@tintinweb/pi-tasks",
+    "npm:@gaodes/pi-graphify"
   ],
   "theme": "dark",
   "localllm": {
@@ -41,6 +42,7 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-custom-system-prompt\",\"scope\":\"user\"}": "0.1.1",
-    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1"
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:@gaodes/pi-graphify\",\"scope\":\"user\"}": "0.2.2"
   }
 }
