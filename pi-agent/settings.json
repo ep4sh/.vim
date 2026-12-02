@@ -3,7 +3,7 @@
   "defaultProvider": "gufo",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "low",
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.7.0",
   "compaction": {
     "enabled": true,
     "reserveTokens": 65536,
