@@ -200,6 +200,18 @@ require('lazy').setup({
     end,
   },
 
+
+  {
+    "kevalin/mermaid.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    config = function()
+        require("mermaid").setup()
+
+        -- Install the Tree-sitter parser:
+        -- :TSInstall mermaid
+    end,
+  },
+
   -- https://github.com/akinsho/git-conflict.nvim
   {'akinsho/git-conflict.nvim', version = "*", config = true},
   { "ziglang/zig.vim" }
