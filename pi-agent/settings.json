@@ -14,7 +14,8 @@
     "npm:pi-native-search",
     "npm:pi-custom-system-prompt",
     "npm:@tintinweb/pi-tasks",
-    "npm:@gaodes/pi-graphify"
+    "npm:@gaodes/pi-graphify",
+    "npm:pi-spec-builder"
   ],
   "theme": "dark",
   "localllm": {
