@@ -45,12 +45,17 @@ gufo_flash_next() {
   podman run --rm \
     --userns=keep-id:uid=1000,gid=1000 \
     --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
-    --group-add keep-groups --ulimit memlock=-1 \
+    --group-add keep-groups \
+    --ulimit memlock=-1 \
+    --ulimit nofile=65535:65535 \
     -v /ai/models:/models:ro \
-    -v /ai/models/tmp:/models/tmp:rw \
     -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    -v /ai/models/tmp:/models/tmp:rw \
     --network=host \
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
-    gufo serve --host 0.0.0.0 --port 9931 llm --model /models/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf \
-         --speculative mtp --mtp-model /models/flash-next/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf
+    gufo serve --host 0.0.0.0 --port 9931 llm \
+      --model /models/flash-next/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf \
+      --speculative mtp \
+      --mtp-model /models/flash-next/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \
+      --cache-ram-bytes 21474836480
 }
