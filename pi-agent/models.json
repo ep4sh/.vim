@@ -40,22 +40,27 @@
           }
         },
         {
-          "id": "Qwen3.8-27B",
+          "id": "Qwen4-35B-A3B",
           "reasoning": true,
           "input": ["text", "image"],
-          "contextWindow": 262144,
-          "maxTokens": 131072,
+          "contextWindow": 1048576,
+          "maxTokens": 262144,
           "samplingParams": {
-            "temperature": 0.7,
+            "temperature": 1.0,
             "top_p": 0.95,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0,
             "top_k": 20,
             "min_p": 0.0
           },
           "samplingParamsByThinkingLevel": {
             "off": {
-              "temperature": 0.6,
+              "temperature": 0.7,
               "top_p": 0.80,
-              "presence_penalty": 1.2
+              "presence_penalty": 1.5,
+              "repetition_penalty": 1.0,
+              "top_k": 20,
+              "min_p": 0.0
             }
           },
           "compat": {
