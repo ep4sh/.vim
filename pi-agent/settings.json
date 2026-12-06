@@ -39,6 +39,17 @@
             ]
           },
           {
+            "id": "Qwen4-35B-A3B-Uncensored",
+            "name": "Qwen4-35B-A3B-Uncensored",
+            "contextWindow": 1048576,
+            "maxTokens": 262144,
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ]
+          },
+          {
             "id": "Qwen4-35B-A3B",
             "name": "Qwen4-35B-A3B",
             "contextWindow": 1048576,

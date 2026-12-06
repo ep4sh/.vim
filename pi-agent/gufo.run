@@ -91,6 +91,6 @@ gufo_qwen4_uncensored() {
         --network=host \
         ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
         gufo serve --host 0.0.0.0 --port 9931 llm \
-        --model /models/Qwen4-35B-A3B-Uncensored-GGUF/Q8_0/Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf \
-        --context 32768
+        --model /models/qwen-35b-a3b-un/Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf \
+        --context 1048576
 }
