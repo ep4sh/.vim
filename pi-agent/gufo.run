@@ -10,21 +10,6 @@ gufo() {
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest gufo "$@"
 }
 
-gufo_qwen38_27b() {
-  podman run --rm \
-    --userns=keep-id:uid=1000,gid=1000 \
-    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
-    --group-add keep-groups --ulimit memlock=-1 \
-    -v /ai/models:/models:ro \
-    --network=host \
-    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
-    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
-    gufo serve --host 0.0.0.0 --port 9931 llm \
-      --model /models/unloth-qwen3.8-27b/snapshots/4af51b3542f775b0a8e4b310bfb3f17e01c306c9/Qwen3.8-27B-UD-Q8_K_XL.gguf \
-      --speculative dflash2 \
-      --dflash-model /models/27b-dense-DFlash/Qwen3.8-27B-DFlash2-Q8_0.gguf
-}
-
 gufo_mini_max() {
   podman run --rm \
     --userns=keep-id:uid=1000,gid=1000 \
@@ -40,7 +25,6 @@ gufo_mini_max() {
       --model /models/minimax-h3 \
       --root /models/tmp --ttl 3600
 }
-
 
 gufo_flash_next() {
   podman run --rm \
@@ -93,4 +77,25 @@ gufo_qwen4_uncensored() {
         gufo serve --host 0.0.0.0 --port 9931 llm \
         --model /models/qwen-35b-a3b-un/Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf \
         --context 1048576
+}
+
+
+# Image generation (Qwen-Image-2.1, OpenAI Images API at /v1/images/*).
+# Port 9932 instead of 9931: the chat server must stay reachable for pi-agent,
+# so the image server gets its own port and can run alongside it.
+# Used by the pi extension extensions/gufo-images (model id "Qwen-Image-2.1").
+gufo_qwen_image_21() {
+  podman run --rm \
+    --userns=keep-id:uid=1000,gid=1000 \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --group-add keep-groups \
+    --ulimit memlock=-1 \
+    --ulimit nofile=65535:65535 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    --network=host \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
+    gufo serve image --model /models/qwen-image-2.1 \
+      --served-model-name Qwen-Image-2.1 --port 9932
 }

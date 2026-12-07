@@ -118,6 +118,22 @@
           }
         }
       ]
+    },
+    "gufo-images": {
+      "name": "Gufo Images",
+      "baseUrl": "http://localhost:9932/v1",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "Qwen-Image-2.1",
+          "name": "Qwen-Image-2.1",
+          "type": "image",
+          "api": "gufo-images",
+          "input": ["text", "image"],
+          "output": ["image"],
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
     }
   }
 }

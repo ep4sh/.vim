@@ -15,7 +15,8 @@
     "npm:pi-custom-system-prompt",
     "npm:@tintinweb/pi-tasks",
     "npm:@gaodes/pi-graphify",
-    "npm:pi-spec-builder"
+    "npm:pi-spec-builder",
+    "npm:pi-voice-input"
   ],
   "theme": "dark",
   "localllm": {
@@ -57,6 +58,27 @@
             "reasoning": true,
             "input": [
               "text",
+              "image"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gufo-images",
+        "name": "Gufo Serve (image)",
+        "baseUrl": "http://localhost:9932/v1",
+        "apiKey": "none",
+        "apiType": "openai-images",
+        "models": [
+          {
+            "id": "Qwen-Image-2.1",
+            "name": "Qwen-Image-2.1",
+            "type": "image",
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
               "image"
             ]
           }
