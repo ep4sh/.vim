@@ -10,13 +10,9 @@
     "keepRecentTokens": 32768
   },
   "packages": [
-    "npm:pi-grilling-skill",
     "npm:pi-native-search",
     "npm:pi-custom-system-prompt",
-    "npm:@tintinweb/pi-tasks",
-    "npm:@gaodes/pi-graphify",
-    "npm:pi-spec-builder",
-    "npm:pi-voice-input"
+    "npm:@tintinweb/pi-tasks"
   ],
   "theme": "dark",
   "localllm": {
