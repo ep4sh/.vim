@@ -61,7 +61,9 @@ gufo_qwen4_35b() {
     gufo serve --host 0.0.0.0 --port 9931 llm \
       --model /models/gufo/qwen4-35b-a3b-q4/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
       --speculative mtp \
-      --sessions 2 \
+      --sessions 4 \
+      --max-request-bytes 268435456 \
+      --max-output-bytes 33554432 \
       --cache-ram-bytes 28991029248
 }
 
@@ -76,6 +78,9 @@ gufo_qwen4_uncensored() {
         ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
         gufo serve --host 0.0.0.0 --port 9931 llm \
         --model /models/qwen-35b-a3b-un/Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf \
+        --sessions 4 \
+        --max-request-bytes 268435456 \
+        --max-output-bytes 33554432 \
         --context 1048576
 }
 
@@ -98,4 +103,68 @@ gufo_qwen_image_21() {
     ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
     gufo serve image --model /models/qwen-image-2.1 \
       --served-model-name Qwen-Image-2.1 --port 9932
+}
+
+
+# Speech synthesis (Qwen3-TTS-12Hz-1.7B-Base, OpenAI audio API at /v1/audio/speech).
+# Port 9933: chat server holds 9931 and the image server 9932, so TTS gets its own port.
+# Base variant = voice cloning: register voices via --voice NAME=ref.wav (optionally
+# --voice-text NAME=ref.txt) or pass reference_audio/reference_text per request.
+# Docs: https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3-tts.md
+gufo_qwen3_tts() {
+  # Base variant = voice cloning. If a reference recording exists, register it
+  # as a voice on the server. Set GUFO_TTS_VOICE_WAV (and optionally
+  # GUFO_TTS_VOICE_TXT with the transcript) to point at your own recording,
+  # e.g. GUFO_TTS_VOICE_WAV=/ai/models/tmp/narrator.wav
+  # Host paths under /ai/models are visible in the container under /models.
+  in_container() { echo "${1/#\/ai\/models//models}"; }
+  local voice_args=()
+  if [[ -n "${GUFO_TTS_VOICE_WAV:-}" && -f "$GUFO_TTS_VOICE_WAV" ]]; then
+    local ref="$(basename "${GUFO_TTS_VOICE_WAV%.*}")"
+    voice_args+=(--voice "$ref=$(in_container "$GUFO_TTS_VOICE_WAV")")
+    # Gufo also reads a .txt transcript next to the recording if present.
+    local txt="${GUFO_TTS_VOICE_TXT:-${GUFO_TTS_VOICE_WAV%.*}.txt}"
+    if [[ -f "$txt" ]]; then
+      voice_args+=(--voice-text "$ref=$(in_container "$txt")")
+    fi
+  fi
+
+  podman run --rm \
+    --userns=keep-id:uid=1000,gid=1000 \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --group-add keep-groups \
+    --ulimit memlock=-1 \
+    --ulimit nofile=65535:65535 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    --network=host \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
+    gufo serve tts --model /models/Qwen3-TTS-12Hz-1.7B-Base \
+      --served-model-name qwen3-tts-12hz-1.7b-base --port 9933 \
+      "${voice_args[@]}" "$@"
+}
+
+# Speech recognition (Qwen3-ASR 1.7B BF16, OpenAI audio API at /v1/audio/transcriptions
+# plus WebSocket /v1/realtime?intent=transcription for live mic audio).
+# Port 9934: chat 9931, images 9932, TTS 9933, so ASR gets its own port.
+# Docs: https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3-asr.md
+gufo_qwen3_asr() {
+  podman run --rm \
+    --userns=keep-id:uid=1000,gid=1000 \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --group-add keep-groups \
+    --ulimit memlock=-1 \
+    --ulimit nofile=65535:65535 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    --network=host \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
+    gufo serve asr --model /models/gufo/qwen3-asr \
+      --served-model-name qwen3-asr-1.7b --port 9934 "$@"
+}
+
+gufo_pull() {
+  podman pull ghcr.io/gufo-org/toolboxes/gufo-runtime:latest
 }
