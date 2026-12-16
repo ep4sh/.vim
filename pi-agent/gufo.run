@@ -165,6 +165,39 @@ gufo_qwen3_asr() {
       --served-model-name qwen3-asr-1.7b --port 9934 "$@"
 }
 
+# DeepSeek V4.1 Flash (1017 release, UD-IQ2_XXS, streamed experts from SSD).
+# Docs: https://github.com/gufo-org/gufo/blob/main/docs/models/deepseek-v4.1-flash.md
+# Backbone is larger than system RAM: dense weights stay resident, routed
+# experts stream from NVMe into a cache. --cache-disk keeps prompt-cache
+# checkpoints across restarts. DSpark drafter + mmproj enable speculation
+# and image input. Thinking is on at "low" effort by default here: pure AR
+# decoding runs ~28 tok/s, so long reasoning chains cost real time. Override
+# per launch, e.g. gufo_deepseek41 -- --reasoning-effort high or --think off.
+gufo_deepseek41() {
+  podman run --rm \
+    --userns=keep-id:uid=1000,gid=1000 \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --group-add keep-groups \
+    --ulimit memlock=-1 \
+    --ulimit nofile=65535:65535 \
+    -v /ai/models:/models:ro \
+    -v /ai/models/tmp:/models/tmp:rw \
+    -v /ai/gufo-extensions:/home/gufo/.local/share/gufo/extensions \
+    --network=host \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest \
+    gufo serve llm \
+      --model /models/gufo/deepseek41/UD-IQ2_XXS/DeepSeek-V4.1-Flash-1017-UD-IQ2_XXS-00001-of-00006.gguf \
+      --context 131072 --sessions 1 \
+      --reasoning-effort low \
+      --speculative dspark \
+      --dspark-model /models/gufo/deepseek41/DeepSeek-V4.1-Flash-1017-DSpark-draft-Q2K-Q4K.gguf \
+      --mmproj /models/gufo/deepseek41/mmproj-BF16.gguf \
+      --cache-disk /models/tmp/deepseek-cache \
+      --max-request-bytes 268435456 \
+      --served-model-name deepseek41 \
+      --port 9931 "$@"
+}
+
 gufo_pull() {
   podman pull ghcr.io/gufo-org/toolboxes/gufo-runtime:latest
 }
